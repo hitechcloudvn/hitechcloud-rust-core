@@ -16,7 +16,7 @@ Nền tảng dùng chung cho các gói tích hợp framework Rust của HiTechCl
 
 ```toml
 [dependencies]
-hitechcloud-core = { git = "https://github.com/hitechcloudvn/hitechcloud-rust-core", tag = "v0.1.0", features = ["axum"] }
+hitechcloud-core = { version = "0.1", features = ["axum"] }
 ```
 
 Dùng `features = ["actix"]` cho actix-web. Có thể bật cả hai.

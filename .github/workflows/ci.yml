@@ -38,3 +38,5 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --no-deps --all-features
+      - name: Package (crates.io dry run)
+        run: cargo publish --dry-run --allow-dirty

@@ -16,7 +16,7 @@ Shared foundation for the HiTechCloud Rust framework integrations (`hitechcloud-
 
 ```toml
 [dependencies]
-hitechcloud-core = { git = "https://github.com/hitechcloudvn/hitechcloud-rust-core", tag = "v0.1.0", features = ["axum"] }
+hitechcloud-core = { version = "0.1", features = ["axum"] }
 ```
 
 Use `features = ["actix"]` for actix-web. Both features can be enabled together.

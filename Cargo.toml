@@ -1,0 +1,51 @@
+[package]
+name = "hitechcloud-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Shared foundation for the HiTechCloud Rust framework integrations (axum, actix-web)"
+repository = "https://github.com/hitechcloudvn/hitechcloud-rust-core"
+homepage = "https://developers.hitechcloud.vn/sdk"
+documentation = "https://docs.rs/hitechcloud-core"
+readme = "README.md"
+keywords = ["hitechcloud", "webhook", "axum", "actix-web", "sdk"]
+categories = ["web-programming", "api-bindings"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# Extractors and helpers for axum 0.8.
+axum = ["dep:axum", "dep:bytes"]
+# Extractors and helpers for actix-web 4.
+actix = ["dep:actix-web"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+axum = { version = "0.8", default-features = false, optional = true }
+bytes = { version = "1", optional = true }
+actix-web = { version = "4", default-features = false, optional = true }
+
+[dev-dependencies]
+actix-web = { version = "4", default-features = false, features = ["macros"] }
+axum = { version = "0.8", default-features = false, features = ["tokio", "http1", "json"] }
+http-body-util = "0.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net"] }
+tower = { version = "0.5", features = ["util"] }
+
+[[example]]
+name = "config"
+path = "examples/config.rs"
+
+[[example]]
+name = "axum_webhook"
+path = "examples/axum_webhook.rs"
+required-features = ["axum"]
+
+[[example]]
+name = "actix_webhook"
+path = "examples/actix_webhook.rs"
+required-features = ["actix"]

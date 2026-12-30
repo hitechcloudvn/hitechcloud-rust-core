@@ -1,8 +1,24 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Rust Core: Configuration, webhook verification and shared clients for axum and actix-web"></p>
+
 # HiTechCloud Rust Core
 
-[Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md)
 
-Shared foundation for the HiTechCloud Rust framework integrations (`hitechcloud-<product>-web` crates for axum and actix-web). It plays the same role as [`hitechcloud/laravel-core`](https://github.com/hitechcloudvn/hitechcloud-laravel-core) for the Laravel packages: applications normally depend on a product crate, which depends on this one.
+The crate `hitechcloud-core` is the base of the `hitechcloud-<product>-web` crates. It loads settings, defines the verifier trait and provides extractors for axum 0.8 and actix-web 4. Applications normally get it through a product crate; add it yourself when you verify another signed webhook. It is published on crates.io.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-rust-core-en.pptx), [PDF](docs/presentation/hitechcloud-rust-core-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Building blocks of the crate: Config loader; WebhookVerifier trait; axum feature; actix feature; SharedClient; WebhookError"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Request arrives → Verifier runs → Event is built → Handler or error"></p>
+
+## What it provides
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-rust-core/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-rust-core/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/hitechcloud-core)](https://crates.io/crates/hitechcloud-core)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 | Item | Purpose |
 | --- | --- |
@@ -12,7 +28,9 @@ Shared foundation for the HiTechCloud Rust framework integrations (`hitechcloud-
 | `axum::VerifiedWebhook<V>`, `axum::SharedClient<C>` | axum 0.8 extractors (feature `axum`) |
 | `actix::VerifiedWebhook<V>`, `actix::SharedClient<C>` | actix-web 4 extractors (feature `actix`) |
 
-## Installation (until the crate is on crates.io)
+Ready crates built on it: [Pay Connect](https://github.com/hitechcloudvn/hitechcloud-payconnect-rust-web), [Registrar](https://github.com/hitechcloudvn/hitechcloud-registrar-rust-web), [Sender](https://github.com/hitechcloudvn/hitechcloud-sender-rust-web), [Status Page](https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web).
+
+## Installation
 
 ```toml
 [dependencies]
@@ -130,3 +148,7 @@ cargo test --all-features
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

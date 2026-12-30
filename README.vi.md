@@ -1,8 +1,24 @@
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Rust Core: Cấu hình, kiểm webhook và client dùng chung cho axum và actix-web"></p>
+
 # HiTechCloud Rust Core
 
-[English](README.md)
+[English](README.md) · **Tiếng Việt**
 
-Nền tảng dùng chung cho các gói tích hợp framework Rust của HiTechCloud (crate `hitechcloud-<sản phẩm>-web` cho axum và actix-web). Vai trò giống [`hitechcloud/laravel-core`](https://github.com/hitechcloudvn/hitechcloud-laravel-core) với các gói Laravel: ứng dụng thường chỉ khai báo crate của sản phẩm, crate đó tự kéo crate này.
+Crate `hitechcloud-core` là phần nền của các crate `hitechcloud-<sản phẩm>-web`. Crate đọc cấu hình, định nghĩa trait verifier và cung cấp extractor cho axum 0.8 và actix-web 4. Ứng dụng thường có sẵn nó qua crate sản phẩm; chỉ tự thêm khi cần kiểm một webhook có ký khác. Crate đã có trên crates.io.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-rust-core-vi.pptx), [PDF](docs/presentation/hitechcloud-rust-core-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Các khối của crate: Bộ nạp cấu hình; Trait WebhookVerifier; Feature axum; Feature actix; SharedClient; WebhookError"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Yêu cầu tới → Verifier chạy → Tạo sự kiện → Handler hoặc lỗi"></p>
+
+## Thành phần
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-rust-core/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-rust-core/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/hitechcloud-core)](https://crates.io/crates/hitechcloud-core)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 | Thành phần | Công dụng |
 | --- | --- |
@@ -12,7 +28,9 @@ Nền tảng dùng chung cho các gói tích hợp framework Rust của HiTechCl
 | `axum::VerifiedWebhook<V>`, `axum::SharedClient<C>` | Extractor cho axum 0.8 (feature `axum`) |
 | `actix::VerifiedWebhook<V>`, `actix::SharedClient<C>` | Extractor cho actix-web 4 (feature `actix`) |
 
-## Cài đặt (trong khi crate chưa lên crates.io)
+Các crate có sẵn xây trên crate này: [Pay Connect](https://github.com/hitechcloudvn/hitechcloud-payconnect-rust-web), [Registrar](https://github.com/hitechcloudvn/hitechcloud-registrar-rust-web), [Sender](https://github.com/hitechcloudvn/hitechcloud-sender-rust-web), [Status Page](https://github.com/hitechcloudvn/hitechcloud-status-page-rust-web).
+
+## Cài đặt
 
 ```toml
 [dependencies]
@@ -130,3 +148,7 @@ cargo test --all-features
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
